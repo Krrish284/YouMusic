@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+:root {
+  --brand-glow: #5c7cfa;
+  --brand-glow-rgb: 92, 124, 250;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #000000;
+  color: #e4e4e7;
+  font-family: "Inter", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+@layer base {
+  ::selection {
+    background: rgba(92, 124, 250, 0.3);
+    color: #fff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a0f;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #364fc7;
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .hero-gradient {
+    background: radial-gradient(
+      ellipse 80% 50% at 50% -20%,
+      rgba(var(--brand-glow-rgb), 0.15),
+      transparent
+    );
+  }
+
+  .glass-panel {
+    background: rgba(18, 18, 26, 0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .glass-panel-hover:hover {
+    background: rgba(26, 26, 37, 0.8);
+    border-color: rgba(92, 124, 250, 0.2);
+  }
+
+  .glow-ring {
+    box-shadow: 0 0 0 1px rgba(var(--brand-glow-rgb), 0.1),
+      0 0 20px -5px rgba(var(--brand-glow-rgb), 0.15),
+      0 0 40px -10px rgba(var(--brand-glow-rgb), 0.1);
+  }
+
+  .glow-ring-focus:focus-within {
+    box-shadow: 0 0 0 1px rgba(var(--brand-glow-rgb), 0.4),
+      0 0 30px -5px rgba(var(--brand-glow-rgb), 0.3),
+      0 0 60px -10px rgba(var(--brand-glow-rgb), 0.15);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #748ffc 0%, #5c7cfa 40%, #91a7ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .grid-bg {
+    background-image: linear-gradient(
+        rgba(var(--brand-glow-rgb), 0.03) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        90deg,
+        rgba(var(--brand-glow-rgb), 0.03) 1px,
+        transparent 1px
+      );
+    background-size: 60px 60px;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-brand-600 hover:bg-brand-500 text-white font-medium rounded-xl transition-all duration-200;
+  }
+
+  .btn-primary:active {
+    transform: scale(0.97);
+  }
+
+  .btn-ghost {
+    @apply px-4 py-2 text-zinc-400 hover:text-white hover:bg-white/5 rounded-lg transition-all duration-200;
+  }
+
+  .input-base {
+    @apply w-full px-4 py-3 bg-surface-3 border border-white/[0.06] rounded-xl text-white placeholder-zinc-500 outline-none transition-all duration-200;
+  }
+
+  .input-base:focus {
+    @apply border-brand-500/40;
+  }
+
+  .card-base {
+    @apply glass-panel rounded-2xl p-4 transition-all duration-300;
+  }
+
+  .card-base:hover {
+    @apply glass-panel-hover;
+  }
+}
+
+
