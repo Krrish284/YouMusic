@@ -42,6 +42,11 @@ def _normalize_db_url(raw_url: str) -> tuple[str, dict]:
         if key == "sslmode":
             if value in ("require", "verify-ca", "verify-full"):
                 connect_args["ssl"] = "require"
+        elif key == "channel_binding":
+            # Neon appends this for psycopg2/libpq clients. asyncpg's
+            # connect() doesn't accept it as a keyword argument at all, so
+            # it must be dropped rather than passed through.
+            continue
         else:
             filtered_pairs.append((key, value))
 
@@ -55,7 +60,15 @@ def _get_engine():
     global _engine
     settings = get_settings()
     if _engine is None:
-        url, connect_args = _normalize_db_url(settings.DATABASE_URL)
+        raw_url = (settings.DATABASE_URL or "").strip()
+        if not raw_url:
+            raise RuntimeError(
+                "DATABASE_URL is not set. In Vercel, go to Settings > "
+                "Environment Variables and set DATABASE_URL to your Neon "
+                "Postgres connection string (postgres://... or "
+                "postgresql://...), then redeploy."
+            )
+        url, connect_args = _normalize_db_url(raw_url)
         kwargs: dict = {"pool_pre_ping": True}
         if connect_args:
             kwargs["connect_args"] = connect_args
